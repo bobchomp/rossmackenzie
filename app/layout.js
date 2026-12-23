@@ -1,5 +1,6 @@
 import { Poppins } from 'next/font/google';
 import Header from '../components/Header';
+import DroneBackground from '../components/DroneBackground';
 import './globals.css';
 
 const poppins = Poppins({
@@ -20,8 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={poppins.className}>
-        <div className="glow glow-a" />
-        <div className="glow glow-b" />
+        <DroneBackground />
         <Header />
         {children}
       </body>

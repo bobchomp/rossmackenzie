@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 
 export default function Header() {
   const [contactOpen, setContactOpen] = useState(false);
@@ -27,7 +26,6 @@ export default function Header() {
         <span className="site-name">Ross Mackenzie</span>
 
         <nav className="site-nav">
-          <Link className="pill" href="/projects">My projects</Link>
           <button className="pill" type="button" onClick={() => setContactOpen(true)}>
             Contact me
           </button>
@@ -60,9 +58,6 @@ export default function Header() {
           >
             &times;
           </button>
-          <Link className="pill" href="/projects" onClick={() => setMenuOpen(false)}>
-            My projects
-          </Link>
           <button
             className="pill"
             type="button"

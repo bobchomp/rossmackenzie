@@ -31,13 +31,14 @@ function pickRandom(exclude) {
   return next;
 }
 
-export default function DroneBackground() {
+export default function DroneBackground({ onFirstLoad }) {
   const [layers, setLayers] = useState([
     { src: null, ready: false },
     { src: null, ready: false },
   ]);
   const [active, setActive] = useState(0);
   const activeSrcRef = useRef(null);
+  const firstLoadFired = useRef(false);
 
   useEffect(() => {
     const first = pickRandom(null);
@@ -71,6 +72,11 @@ export default function DroneBackground() {
       return copy;
     });
     setActive(index);
+
+    if (!firstLoadFired.current) {
+      firstLoadFired.current = true;
+      onFirstLoad?.();
+    }
   }
 
   return (

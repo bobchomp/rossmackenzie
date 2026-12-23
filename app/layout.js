@@ -1,6 +1,5 @@
 import { Poppins } from 'next/font/google';
-import Header from '../components/Header';
-import DroneBackground from '../components/DroneBackground';
+import SiteChrome from '../components/SiteChrome';
 import './globals.css';
 
 const poppins = Poppins({
@@ -21,9 +20,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={poppins.className}>
-        <DroneBackground />
-        <Header />
-        {children}
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 const PHOTOS = [
@@ -20,24 +20,75 @@ const PHOTOS = [
   '/drone-photos/DJI_0432.JPG',
 ];
 
+const SWITCH_INTERVAL_MS = 8000;
+
+function pickRandom(exclude) {
+  if (PHOTOS.length <= 1) return PHOTOS[0];
+  let next = exclude;
+  while (next === exclude) {
+    next = PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
+  }
+  return next;
+}
+
 export default function DroneBackground() {
-  const [src, setSrc] = useState(null);
+  const [layers, setLayers] = useState([
+    { src: null, ready: false },
+    { src: null, ready: false },
+  ]);
+  const [active, setActive] = useState(0);
+  const activeSrcRef = useRef(null);
 
   useEffect(() => {
-    setSrc(PHOTOS[Math.floor(Math.random() * PHOTOS.length)]);
+    const first = pickRandom(null);
+    activeSrcRef.current = first;
+    setLayers([{ src: first, ready: false }, { src: null, ready: false }]);
+    setActive(0);
   }, []);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((currentActive) => {
+        const inactive = currentActive === 0 ? 1 : 0;
+        const next = pickRandom(activeSrcRef.current);
+        activeSrcRef.current = next;
+        setLayers((prev) => {
+          const copy = [...prev];
+          copy[inactive] = { src: next, ready: false };
+          return copy;
+        });
+        return currentActive;
+      });
+    }, SWITCH_INTERVAL_MS);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  function handleLoad(index) {
+    setLayers((prev) => {
+      const copy = [...prev];
+      copy[index] = { ...copy[index], ready: true };
+      return copy;
+    });
+    setActive(index);
+  }
+
   return (
-    <div className={`drone-background${src ? ' loaded' : ''}`}>
-      {src && (
-        <Image
-          src={src}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectFit: 'cover' }}
-        />
+    <div className="drone-background">
+      {layers.map((layer, i) =>
+        layer.src ? (
+          <Image
+            key={i}
+            src={layer.src}
+            alt=""
+            fill
+            priority={i === 0}
+            sizes="100vw"
+            style={{ objectFit: 'cover' }}
+            className={`drone-layer${i === active && layer.ready ? ' visible' : ''}`}
+            onLoad={() => handleLoad(i)}
+          />
+        ) : null
       )}
       <div className="drone-overlay" />
     </div>

@@ -33,12 +33,12 @@ body {
   background: var(--sky-1);
 }
 
-.drone-background img {
+.drone-layer {
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 1.4s ease;
 }
 
-.drone-background.loaded img {
+.drone-layer.visible {
   opacity: 1;
 }
 
@@ -366,7 +366,7 @@ footer span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drone-background img { transition: none; }
+  .drone-layer { transition: none; }
   .site-header, .quote-wrap, .projects-wrap, footer { animation: none; opacity: 1; transform: none; }
 }
 

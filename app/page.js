@@ -15,6 +15,7 @@ export default function Home() {
       </main>
 
       <footer>
+        <a className="pill" href="mailto:info@rossmackenzie.co.uk">Email me</a>
         <span>Quotations are the property of their respective authors</span>
       </footer>
     </>

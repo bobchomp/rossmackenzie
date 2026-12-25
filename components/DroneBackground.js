@@ -18,6 +18,7 @@ const PHOTOS = [
   '/drone-photos/DJI_0353.JPG',
   '/drone-photos/DJI_0412.JPG',
   '/drone-photos/DJI_0432.JPG',
+  '/drone-photos/DJI_0450.JPG',
 ];
 
 const SWITCH_INTERVAL_MS = 8000;
